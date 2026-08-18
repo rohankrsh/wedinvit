@@ -288,24 +288,38 @@ function initBookTiltEffect() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Background Wedding Song (15s Loop & Immediate Autoplay)
+   7. Background Wedding Song (15s Loop & Immediate Mobile Autoplay Engine)
    -------------------------------------------------------------------------- */
 function initAmbientAudio() {
   const btn = document.getElementById('audioToggleBtn');
   const audio = document.getElementById('weddingBgAudio');
-  if (!btn || !audio) return;
+  const gate = document.getElementById('weddingWelcomeGate');
+  const enterBtn = document.getElementById('enterInvitationBtn');
 
-  const label = btn.querySelector('.audio-label');
-  const TARGET_VOLUME = 0.75;
+  if (!audio) return;
+
+  const label = btn ? btn.querySelector('.audio-label') : null;
+  const TARGET_VOLUME = 0.85;
   let fadeInterval = null;
-  let userInteracted = false;
+  let audioStarted = false;
 
   audio.loop = true;
 
+  // Unlock iOS Safari / WebKit Audio Hardware Context
+  function unlockAudioContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const ctx = new AudioCtx();
+      if (ctx.state === 'suspended') {
+        ctx.resume();
+      }
+    }
+  }
+
   function fadeIn() {
     if (fadeInterval) clearInterval(fadeInterval);
-    audio.volume = 0.05;
-    const step = 0.05;
+    audio.volume = 0.1;
+    const step = 0.08;
     fadeInterval = setInterval(() => {
       if (audio.volume + step < TARGET_VOLUME) {
         audio.volume += step;
@@ -313,82 +327,122 @@ function initAmbientAudio() {
         audio.volume = TARGET_VOLUME;
         clearInterval(fadeInterval);
       }
-    }, 70);
+    }, 60);
   }
 
   function setPlayingState() {
-    btn.classList.add('playing');
+    if (btn) btn.classList.add('playing');
     if (label) label.textContent = 'Mute';
   }
 
   function setPausedState() {
-    btn.classList.remove('playing');
+    if (btn) btn.classList.remove('playing');
     if (label) label.textContent = 'Sound';
   }
 
-  function startAudio() {
+  function dismissWelcomeGate() {
+    if (gate && !gate.classList.contains('gate-dismissed')) {
+      gate.classList.add('gate-dismissed');
+      setTimeout(() => {
+        gate.style.display = 'none';
+      }, 700);
+    }
+  }
+
+  function playWeddingAudio() {
+    unlockAudioContext();
+    audioStarted = true;
+    dismissWelcomeGate();
+    cleanupInteractionListeners();
+
     const playPromise = audio.play();
     if (playPromise !== undefined) {
       playPromise.then(() => {
         setPlayingState();
         fadeIn();
-        cleanupInteractionListeners();
-      }).catch(() => {
-        // Browser blocked autoplay without user gesture; interaction listeners will trigger it
-        setPausedState();
+      }).catch(err => {
+        console.log('Autoplay deferred until touch:', err);
       });
     }
   }
 
-  // 1. Immediate Autoplay attempt on load
-  startAudio();
+  // 1. Immediate Autoplay attempt on load (for desktop / permissive browsers)
+  audio.play().then(() => {
+    setPlayingState();
+    fadeIn();
+    // If browser permitted immediate autoplay, dismiss gate automatically after short intro
+    setTimeout(dismissWelcomeGate, 450);
+  }).catch(() => {
+    // Mobile OS blocked load-time autoplay without gesture:
+    // The welcome gate & touch listeners will trigger instant playback on first user touch!
+    setPausedState();
+  });
 
-  // 2. High-priority fallback for browsers enforcing user gesture policy
-  const interactionEvents = ['click', 'touchstart', 'scroll', 'pointerdown', 'keydown', 'wheel'];
+  // 2. Welcome Gate CTA Click / Tap
+  if (enterBtn) {
+    enterBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playWeddingAudio();
+    });
+  }
 
-  function handleFirstInteraction() {
-    if (userInteracted) return;
-    userInteracted = true;
-    if (audio.paused) {
-      startAudio();
+  if (gate) {
+    gate.addEventListener('click', () => {
+      playWeddingAudio();
+    });
+    gate.addEventListener('touchstart', () => {
+      playWeddingAudio();
+    }, { passive: true });
+  }
+
+  // 3. Universal Capture Interaction Listeners for Mobile & Desktop
+  const interactionEvents = ['touchstart', 'touchend', 'click', 'scroll', 'pointerdown', 'keydown', 'wheel'];
+
+  function handleFirstUserGesture() {
+    if (audioStarted && !audio.paused) {
+      cleanupInteractionListeners();
+      return;
     }
-    cleanupInteractionListeners();
+    playWeddingAudio();
   }
 
   function cleanupInteractionListeners() {
     interactionEvents.forEach(evt => {
-      window.removeEventListener(evt, handleFirstInteraction, { passive: true });
-      document.removeEventListener(evt, handleFirstInteraction, { passive: true });
+      window.removeEventListener(evt, handleFirstUserGesture, { capture: true, passive: true });
+      document.removeEventListener(evt, handleFirstUserGesture, { capture: true, passive: true });
     });
   }
 
   interactionEvents.forEach(evt => {
-    window.addEventListener(evt, handleFirstInteraction, { passive: true, once: true });
-    document.addEventListener(evt, handleFirstInteraction, { passive: true, once: true });
+    window.addEventListener(evt, handleFirstUserGesture, { capture: true, passive: true, once: true });
+    document.addEventListener(evt, handleFirstUserGesture, { capture: true, passive: true, once: true });
   });
 
-  // 3. User explicit toggle button click
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    userInteracted = true;
-    cleanupInteractionListeners();
+  // 4. User explicit audio toggle button
+  if (btn) {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cleanupInteractionListeners();
+      dismissWelcomeGate();
 
-    if (!audio.paused) {
-      audio.pause();
-      setPausedState();
-      showToast('Music muted');
-    } else {
-      audio.play().then(() => {
-        setPlayingState();
-        fadeIn();
-        showToast('Playing wedding melody ♫');
-      }).catch(err => {
-        console.warn('Audio playback error:', err);
-      });
-    }
-  });
+      if (!audio.paused) {
+        audio.pause();
+        setPausedState();
+        showToast('Music muted');
+      } else {
+        unlockAudioContext();
+        audio.play().then(() => {
+          setPlayingState();
+          fadeIn();
+          showToast('Playing wedding melody ♫');
+        }).catch(err => {
+          console.warn('Audio playback error:', err);
+        });
+      }
+    });
+  }
 
-  // Update button state if audio state changes
+  // Sync state with audio events
   audio.addEventListener('play', setPlayingState);
   audio.addEventListener('pause', setPausedState);
 }
