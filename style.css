@@ -1677,9 +1677,50 @@ body {
 }
 
 .footer-bottom {
-  font-size: 0.72rem;
-  color: rgba(248, 245, 239, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: rgba(248, 245, 239, 0.45);
   letter-spacing: 0.05em;
+  margin-top: 10px;
+}
+
+.contact-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-champagne);
+  background: rgba(201, 164, 92, 0.08);
+  border: 1px solid rgba(201, 164, 92, 0.3);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: all 0.35s var(--ease-apple);
+}
+
+.contact-instagram i {
+  font-size: 0.95rem;
+  transition: transform 0.35s var(--ease-apple);
+}
+
+.contact-instagram:hover,
+.contact-instagram:focus-visible {
+  background: var(--gold-foil);
+  color: #1C1B19;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(201, 164, 92, 0.35);
+  outline: none;
+}
+
+.contact-instagram:hover i {
+  transform: scale(1.15) rotate(5deg);
 }
 
 /* --------------------------------------------------------------------------
