@@ -2,25 +2,27 @@
 <html lang="en">
 
 <head>
-  <title>Shreekumari & Vivek — Wedding Invitation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Sree Kumari & Vivek — Wedding Invitation</title>
 
   <meta name="description"
-    content="Join us as we celebrate the beautiful beginning of Shreekumari & Vivek's forever. Saturday, 22 August 2026 at Cheruthony Town Hall.">
+    content="Join us as we celebrate the beautiful beginning of Sree Kumari & Vivek's forever. Saturday, 22 August 2026 at Cheruthony Town Hall.">
 
-  <meta property="og:title" content="Shreekumari & Vivek — Wedding Invitation">
+  <meta property="og:title" content="Sree Kumari & Vivek — Wedding Invitation">
 
   <meta property="og:description"
-    content="Join us as we celebrate the beautiful beginning of Shreekumari & Vivek's forever. Saturday, 22 August 2026 at Cheruthony Town Hall.">
+    content="Join us as we celebrate the beautiful beginning of Sree Kumari & Vivek's forever. Saturday, 22 August 2026 at Cheruthony Town Hall.">
 
   <meta property="og:type" content="website">
 
   <meta property="og:url" content="https://wedinvit-sable.vercel.app/">
   <!-- OpenGraph / Social Meta -->
-  <meta property="og:title" content="Shreekumari & Vivek — The Wedding Celebration">
+  <meta property="og:title" content="Sree Kumari & Vivek — The Wedding Celebration">
   <meta property="og:description"
     content="Saturday, 22 August 2026 | Muhurtham: 10:30 AM to 11:20 AM | Cheruthony Town Hall">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#F8F5EF">
+  <meta name="theme-color" content="#FAF6EF">
 
   <!-- Favicon / Apple Touch Icon -->
   <link rel="icon" type="image/svg+xml"
@@ -101,9 +103,81 @@
           </svg>
           <span class="audio-label">Sound</span>
         </button>
+
+        <button id="mobileMenuToggleBtn" class="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false"
+          aria-controls="mobileNavDrawer">
+          <span class="hamburger-line line-1"></span>
+          <span class="hamburger-line line-2"></span>
+          <span class="hamburger-line line-3"></span>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-label="Navigation Menu">
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-header">
+        <div class="mobile-nav-brand">
+          <span class="monogram-letter">S</span>
+          <span class="monogram-amp">&amp;</span>
+          <span class="monogram-letter">V</span>
+          <span class="mobile-nav-tagline">Wedding Celebration</span>
+        </div>
+        <button id="mobileNavCloseBtn" class="mobile-nav-close" aria-label="Close Navigation Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-nav-body">
+        <nav class="mobile-nav-links">
+          <a href="#hero" class="mobile-nav-link" data-index="1">
+            <span class="mobile-link-num">01</span>
+            <span class="mobile-link-text">Home</span>
+            <span class="mobile-link-arrow">→</span>
+          </a>
+          <a href="#story" class="mobile-nav-link" data-index="2">
+            <span class="mobile-link-num">02</span>
+            <span class="mobile-link-text">Our Story</span>
+            <span class="mobile-link-arrow">→</span>
+          </a>
+          <a href="#moments" class="mobile-nav-link" data-index="3">
+            <span class="mobile-link-num">03</span>
+            <span class="mobile-link-text">Our Moments</span>
+            <span class="mobile-link-arrow">→</span>
+          </a>
+          <a href="#wedding" class="mobile-nav-link" data-index="4">
+            <span class="mobile-link-num">04</span>
+            <span class="mobile-link-text">The Wedding</span>
+            <span class="mobile-link-arrow">→</span>
+          </a>
+          <a href="#venue" class="mobile-nav-link" data-index="5">
+            <span class="mobile-link-num">05</span>
+            <span class="mobile-link-text">Venue &amp; Map</span>
+            <span class="mobile-link-arrow">→</span>
+          </a>
+          <a href="#blessings" class="mobile-nav-link" data-index="6">
+            <span class="mobile-link-num">06</span>
+            <span class="mobile-link-text">Family Blessings</span>
+            <span class="mobile-link-arrow">→</span>
+          </a>
+        </nav>
+
+        <div class="mobile-nav-footer">
+          <div class="mobile-nav-date">
+            <span class="mobile-nav-date-icon">❦</span>
+            <span>Saturday, 22 August 2026</span>
+          </div>
+          <div class="mobile-nav-location">Cheruthony Town Hall, Idukki</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- HERO SECTION -->
@@ -385,7 +459,7 @@
           <div class="card-corner bottom-right"></div>
           <div class="moment-img-wrap">
             <img src="images/WhatsApp Image 2026-08-18 at 11.34.30.jpeg"
-              alt="Shreekumari and Vivek holding sacred traditional lamp" loading="lazy" class="moment-img">
+              alt="Sree Kumariand Vivek holding sacred traditional lamp" loading="lazy" class="moment-img">
             <div class="moment-overlay"></div>
             <div class="moment-zoom-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -409,7 +483,7 @@
           <div class="card-corner bottom-right"></div>
           <div class="moment-img-wrap">
             <img src="images/WhatsApp Image 2026-08-18 at 11.34.30 (1).jpeg"
-              alt="Shreekumari and Vivek in traditional heritage setting" loading="lazy" class="moment-img">
+              alt="Sree Kumariand Vivek in traditional heritage setting" loading="lazy" class="moment-img">
             <div class="moment-overlay"></div>
             <div class="moment-zoom-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -434,7 +508,7 @@
           <div class="card-corner bottom-right"></div>
           <div class="moment-img-wrap">
             <img src="images/WhatsApp Image 2026-08-18 at 11.34.31 (1).jpeg"
-              alt="Shreekumari and Vivek smiling joyfully outdoors" loading="lazy" class="moment-img">
+              alt="Sree Kumariand Vivek smiling joyfully outdoors" loading="lazy" class="moment-img">
             <div class="moment-overlay"></div>
             <div class="moment-zoom-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -805,7 +879,7 @@
 
       <p class="footer-lead">And so, the story continues...</p>
 
-      <h3 class="footer-names">Shreekumari &amp; Vivek</h3>
+      <h3 class="footer-names">Sree Kumari&amp; Vivek</h3>
       <p class="footer-date">Saturday, 22 August 2026</p>
 
       <div class="footer-signature-line">
@@ -896,7 +970,7 @@
       </div>
 
       <span class="welcome-kicker">The Wedding Celebration of</span>
-      <h2 class="welcome-names">Shreekumari <span class="names-amp">&amp;</span> Vivek</h2>
+      <h2 class="welcome-names">Sree Kumari<span class="names-amp">&amp;</span> Vivek</h2>
 
       <div class="welcome-date-badge">
         <span>Saturday &middot; 22 August 2026 &middot; Cheruthony</span>

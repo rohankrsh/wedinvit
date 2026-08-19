@@ -1,6 +1,6 @@
 /**
  * ==========================================================================
- * SHREEKUMARI & VIVEK — WEDDING INVITATION INTERACTIVE ENGINE
+ * Sree Kumari& VIVEK — WEDDING INVITATION INTERACTIVE ENGINE
  * Architecture: Vanilla JavaScript (ES6+), Zero Frameworks, Modular
  * Features:
  *   1. Hardware-Accelerated IntersectionObserver Scroll Reveal
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
    -------------------------------------------------------------------------- */
 function initScrollObserver() {
   const revealElements = document.querySelectorAll('.reveal-up, .reveal-fade');
-  
+
   if (!('IntersectionObserver' in window)) {
     // Graceful fallback for older environments
     revealElements.forEach(el => el.classList.add('is-revealed'));
@@ -56,12 +56,103 @@ function initScrollObserver() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Smart Floating Navigation (Auto-Hide on Scroll Down, Reveal on Scroll Up)
+   2. Smart Floating Navigation & Mobile Drawer Controller
    -------------------------------------------------------------------------- */
 function initSmartNav() {
   const nav = document.getElementById('mainNav');
+  const mobileToggleBtn = document.getElementById('mobileMenuToggleBtn');
+  const mobileDrawer = document.getElementById('mobileNavDrawer');
+  const mobileCloseBtn = document.getElementById('mobileNavCloseBtn');
+  const mobileBackdrop = document.getElementById('mobileNavBackdrop');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  const navLinks = document.querySelectorAll('.nav-link');
+
   if (!nav) return;
 
+  // Mobile Drawer Toggle
+  function openMobileNav() {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.add('is-open');
+    mobileDrawer.setAttribute('aria-hidden', 'false');
+    if (mobileToggleBtn) {
+      mobileToggleBtn.classList.add('is-active');
+      mobileToggleBtn.setAttribute('aria-expanded', 'true');
+    }
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMobileNav() {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.remove('is-open');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+    if (mobileToggleBtn) {
+      mobileToggleBtn.classList.remove('is-active');
+      mobileToggleBtn.setAttribute('aria-expanded', 'false');
+    }
+    document.body.style.overflow = '';
+  }
+
+  if (mobileToggleBtn) {
+    mobileToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+        closeMobileNav();
+      } else {
+        openMobileNav();
+      }
+    });
+  }
+
+  if (mobileCloseBtn) {
+    mobileCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeMobileNav();
+    });
+  }
+
+  if (mobileBackdrop) {
+    mobileBackdrop.addEventListener('click', () => {
+      closeMobileNav();
+    });
+  }
+
+  // Smooth scroll and auto-close drawer on mobile link click
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      closeMobileNav();
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  // Smooth scroll for desktop nav links
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+      closeMobileNav();
+    }
+  });
+
+  // Auto-hide nav on scroll down, reveal on scroll up
   let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
   let ticking = false;
 
@@ -69,7 +160,14 @@ function initSmartNav() {
     if (!ticking) {
       window.requestAnimationFrame(() => {
         const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
-        
+
+        // Never hide nav when mobile drawer is open
+        if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+          nav.classList.remove('nav-hidden');
+          ticking = false;
+          return;
+        }
+
         // Only trigger hide after 90px threshold to allow clean hero intro
         if (currentScrollY > 90) {
           if (currentScrollY > lastScrollY && currentScrollY - lastScrollY > 6) {
@@ -143,8 +241,8 @@ function initCalendarActions() {
   if (!addBtn || !dropdown) return;
 
   const eventDetails = {
-    title: 'The Wedding: Shreekumari & Vivek',
-    description: 'Auspicious Muhurtham: 10:30 AM to 11:20 AM. Celebration of the sacred marriage of Shreekumari and Vivek.',
+    title: 'The Wedding: Sree Kumari& Vivek',
+    description: 'Auspicious Muhurtham: 10:30 AM to 11:20 AM. Celebration of the sacred marriage of Sree Kumariand Vivek.',
     location: 'Cheruthony Town Hall, Near Police Station, Idukki, Kerala',
     // 2026-08-22 10:30 AM IST is 2026-08-22 05:00:00 UTC
     startUTC: '20260822T050000Z',
@@ -163,7 +261,7 @@ function initCalendarActions() {
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Shreekumari & Vivek Wedding//EN',
+        'PRODID:-//Sree Kumari& Vivek Wedding//EN',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
@@ -179,7 +277,7 @@ function initCalendarActions() {
         'BEGIN:VALARM',
         'TRIGGER:-PT24H',
         'ACTION:DISPLAY',
-        'DESCRIPTION:Reminder: Wedding of Shreekumari & Vivek Tomorrow',
+        'DESCRIPTION:Reminder: Wedding of Sree Kumari& Vivek Tomorrow',
         'END:VALARM',
         'END:VEVENT',
         'END:VCALENDAR'
@@ -471,21 +569,21 @@ function initMomentsLightbox() {
       tag: 'Tradition',
       title: 'Sacred Blessings',
       desc: 'In the auspicious warmth of the ceremonial flame',
-      alt: 'Shreekumari and Vivek holding sacred traditional lamp'
+      alt: 'Sree Kumariand Vivek holding sacred traditional lamp'
     },
     {
       src: 'images/WhatsApp Image 2026-08-18 at 11.34.30 (1).jpeg',
       tag: 'Heritage',
       title: 'Timeless Grace',
       desc: 'Framed in tradition, destined for a lifetime together',
-      alt: 'Shreekumari and Vivek in traditional heritage setting'
+      alt: 'Sree Kumariand Vivek in traditional heritage setting'
     },
     {
       src: 'images/WhatsApp Image 2026-08-18 at 11.34.31 (1).jpeg',
       tag: 'Joy',
       title: 'Endless Laughter',
       desc: 'Every shared smile marks a treasured memory',
-      alt: 'Shreekumari and Vivek smiling joyfully outdoors'
+      alt: 'Sree Kumariand Vivek smiling joyfully outdoors'
     },
     {
       src: 'images/WhatsApp Image 2026-08-18 at 11.34.30 (2).jpeg',
@@ -523,7 +621,7 @@ function initMomentsLightbox() {
 
     // Smooth image transition
     imgEl.classList.remove('loaded');
-    
+
     // Preload image
     const tempImg = new Image();
     tempImg.onload = () => {
