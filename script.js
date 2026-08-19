@@ -265,7 +265,7 @@ function initCalendarActions() {
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
-        `UID:wedding-shreekumari-vivek-2026@celebration`,
+        `UID:wedding-Sree Kumari-vivek-2026@celebration`,
         `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
         `DTSTART:${eventDetails.startUTC}`,
         `DTEND:${eventDetails.endUTC}`,
@@ -286,7 +286,7 @@ function initCalendarActions() {
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
       const link = document.createElement('a');
       link.href = window.URL.createObjectURL(blob);
-      link.setAttribute('download', 'Shreekumari_Vivek_Wedding.ics');
+      link.setAttribute('download', 'Sree Kumari_Vivek_Wedding.ics');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -590,7 +590,7 @@ function initMomentsLightbox() {
       tag: 'Devotion',
       title: 'Quiet Whispers',
       desc: 'Holding hands as two hearts beat in unison',
-      alt: 'Romantic traditional portrait of Vivek and Shreekumari'
+      alt: 'Romantic traditional portrait of Vivek and Sree Kumari'
     },
     {
       src: 'images/WhatsApp Image 2026-08-18 at 11.34.31.jpeg',
@@ -604,7 +604,7 @@ function initMomentsLightbox() {
       tag: 'Togetherness',
       title: 'Sweet Simplicity',
       desc: 'The spontaneous everyday magic of being side-by-side',
-      alt: 'Candid couple selfie of Vivek and Shreekumari'
+      alt: 'Candid couple selfie of Vivek and Sree Kumari'
     }
   ];
 
